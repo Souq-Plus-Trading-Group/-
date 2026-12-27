@@ -8,6 +8,10 @@ import '@awesome.me/webawesome/dist/styles/webawesome.css';
 import { setBasePath } from '@awesome.me/webawesome/dist/webawesome.js';
 setBasePath('https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.10.0/dist');
 
+// Vercel Speed Insights
+import { injectSpeedInsights } from '@vercel/speed-insights';
+injectSpeedInsights();
+
 import './pages/app-home/app-home';
 import './components/header';
 import { router } from './router';

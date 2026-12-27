@@ -16,6 +16,7 @@
   "license": "ISC",
   "dependencies": {
     "@awesome.me/webawesome": "^3.10.0",
+    "@vercel/speed-insights": "^2.1.1",
     "lit": "^3.3.3",
     "urlpattern-polyfill": "^10.1.0",
     "workbox-build": "^7.4.1",
