@@ -1,68 +1,317 @@
+
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <title>PWA Starter</title>
-
-  <base href="/" />
-
-  <!-- This meta viewport ensures the webpage's dimensions change according to the device it's on. This is called Responsive Web Design.-->
-  <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
-  <meta name="description" content="This is a PWA Starter app" />
-
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181818" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f3f3" />
-
-  <!-- These meta tags are Apple-specific, and set the web application to run in full-screen mode with a black status bar. Learn more at https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariHTMLRef/Articles/MetaTags.html-->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="PWA Starter" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-
-  <!-- This tag is used by the PWA Starter CLI to identify template projects. Don't remove if you are using the CLI. -->
-  <meta name="pwa-starter-template-identity" content="pwa-starter" />
-
-  <!-- Imports an icon to represent the document. -->
-  <link rel="icon" href="/assets/icons/icon_24.png" type="image/png" />
-
-  <!-- Imports the manifest to represent the web application. A web app must have a manifest to be a PWA. -->
-  <link rel="manifest" href="manifest.json" />
-
-  <!-- Web Awesome global styles / theme -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.10.0/dist/styles/webawesome.css" />
-  <link rel="stylesheet" href="global.css" />
-
-
-  <!-- Web Awesome uses class-based color schemes. Track the OS preference. -->
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const media = window.matchMedia('(prefers-color-scheme: dark)');
-      const applyScheme = (isDark) => {
-        root.classList.toggle('wa-dark', isDark);
-        root.classList.toggle('wa-light', !isDark);
-      };
-      applyScheme(media.matches);
-      media.addEventListener('change', (event) => applyScheme(event.matches));
-    })();
-  </script>
-
-  <script type="module" src="/src/app-index.ts"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B3D2E">
+<title>Aqari Match | عقاري ماتش</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#f7f9f7;margin:0;padding-bottom:85px;color:#123}
+.topbar{background:#0B3D2E;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;font-size:22px;position:sticky;top:0;z-index:10}
+.topbar span{color:#C9A227}
+.wrap{padding:15px;max-width:700px;margin:auto}
+.mainTitle{text-align:center;color:#0B3D2E}
+.searchBox{display:flex;background:#C9A227;border-radius:18px;padding:5px}
+.searchBox input{flex:1;border:0;margin:0}
+.searchBox button{width:60px;margin:0;background:#0B3D2E}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
+.chips button{width:auto;white-space:nowrap;background:#fff;color:#0B3D2E;border:1px solid #ddd;padding:10px 16px;border-radius:30px}
+.chips button.active{background:#C9A227;color:#000}
+.card{background:#fff;padding:16px;border-radius:20px;margin:15px 0;box-shadow:0 6px 20px #0002}
+input,button,select{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1px solid #d7e2da;font-size:16px}
+button{background:#0B3D2E;color:#fff;border:0;font-weight:bold}
+.gold{background:#C9A227;color:#000}.share{background:#25D366}.fb{background:#1877F2}
+.del{background:#c0392b}.edit{background:#555}.fav{background:#e91e63}
+#list,#favList{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+#list .card,#favList .card{margin:0;padding:10px;cursor:pointer}
+.featured{border:3px solid #C9A227;background:#fffbe6}
+img,video{width:100%;height:135px;object-fit:cover;border-radius:15px}
+.modalBox img,.modalBox video{height:300px}
+.price{font-size:20px;color:#0B3D2E;font-weight:bold}
+a{color:#0B3D2E;font-weight:bold;text-decoration:none}
+.stats{display:flex;gap:8px;text-align:center}
+.stats div{flex:1;background:#eef5f0;border-radius:15px;padding:10px}
+.stats b{display:block;font-size:21px;color:#0B3D2E}
+.bottomNav{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ddd;z-index:10;text-align:center;font-size:13px}
+.bottomNav b{color:#C9A227;display:block;font-size:20px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:20;padding:15px;overflow:auto}
+.modalBox{background:#fff;border-radius:22px;padding:18px;max-width:650px;margin:30px auto}
+</style>
 </head>
-
 <body>
-  <!-- Our app-index web component. This component is defined in src/pages/app-index.ts-->
-  <app-index></app-index>
+<div class="topbar"><b>🏠 Aqari <span>Match</span></b><span>🔔 📍</span></div>
 
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.onload = () => {
-        navigator.serviceWorker.register(
-          '/sw.js'
-        );
-      }
-    }
-  </script>
+<div id="page-home" class="page">
+<div class="wrap">
+<h2 class="mainTitle">ابحث عن شقتك في العجمي وأبو يوسف</h2>
+<div class="searchBox"><input id="sArea" placeholder="ابحث عن شقة، منطقة، أو سعر..." oninput="show()"><button>🔎</button></div>
+<button class="gold" onclick="installApp()">📱 ثبّت Aqari Match على موبايلك مجانًا</button>
+<div class="chips">
+<button class="active" onclick="setCat('',this)">☰ الكل</button>
+<button onclick="setCat('شقة',this)">🏢 شقق</button>
+<button onclick="setCat('شاليه',this)">🏖️ شاليهات</button>
+<button onclick="setCat('فيلا',this)">🏡 فلل</button>
+<button onclick="setCat('إطلالة بحر',this)">🌊 إطلالة بحر</button>
+</div>
+<div class="card">📢 <b>إعلانك هنا يوصل لعملاء العقارات</b><br>تشطيب - أثاث - نقل عفش - تمويل عقاري<br><b>300 جنيه شهريًا</b> في فترة الإطلاق<br>
+<a href="https://wa.me/201021527467?text=عايز%20أحجز%20إعلان%20شركة%20في%20Aqari%20Match">احجز إعلان شركتك واتساب</a></div>
+</div>
+<div id="list"></div>
+</div>
+
+<div id="page-search" class="page" style="display:none">
+<div class="wrap"><h2>🔎 بحث متقدم</h2>
+<input id="sPrice" type="number" placeholder="أقصى سعر" oninput="show()">
+<input id="sRooms" type="number" placeholder="عدد الغرف" oninput="show()">
+<select id="sType" onchange="show()"><option value="">بيع وإيجار</option><option>بيع</option><option>إيجار</option></select>
+<button onclick="showPage('home')">عرض النتائج</button></div>
+</div>
+
+<div id="page-fav" class="page" style="display:none">
+<h2 class="mainTitle">❤️ شققي المفضلة</h2><div id="favList"></div>
+</div>
+
+<div id="page-account" class="page" style="display:none">
+<div class="wrap">
+<div class="card"><h2>🔐 تسجيل الدخول مجانًا</h2>
+<input id="uName" placeholder="الاسم"><input id="uPhone" placeholder="رقم الموبايل">
+<select id="uRole"><option value="seller">🏠 عايز أبيع</option><option value="buyer">💰 عايز أشتري</option><option value="renter">🔑 عايز أستأجر</option><option value="broker">👨‍💼 وسيط عقاري</option></select>
+<button onclick="login()">دخول التطبيق مجانًا</button><div id="welcome"></div></div>
+
+<div class="card"><h2>📊 مجتمع Aqari Match</h2>
+<div class="stats"><div><b id="countAll">0</b>مشترك</div><div><b id="countSeller">0</b>بائع</div><div><b id="countBuyer">0</b>مشتري</div><div><b id="countRenter">0</b>مستأجر</div></div>
+<div class="stats" style="margin-top:8px"><div><b id="countBroker">0</b>وسيط</div><div><b id="countProps">0</b>عقار</div><div><b id="countClients">0</b>طلب عميل</div></div></div>
+
+<div class="card"><h2>💰 الاشتراك مجانًا.. والنشر بالصور والفيديو بفلوس</h2>
+<p>✅ المشاهدة والتسجيل والبحث: <b>مجانًا</b></p>
+<p>📸🎥 نشر بصور أو فيديو: <b>50 جنيه / 7 أيام</b></p>
+<p>👨‍💼 وسيط: <b>199 جنيه / شهر</b> | 📢 إعلان شركة: <b>300 جنيه / شهر</b></p>
+<p>🏢 شركة عقارية: <b>499 جنيه / شهر</b></p>
+<p>🤝 عند توصيل البائع بالمشتري وإتمام الاتفاق، عمولة التطبيق المتفق عليها مسبقًا هي دخل التطبيق.</p>
+<select id="payType"><option value="50">نشر بصور/فيديو - 50 جنيه</option><option value="199">اشتراك وسيط - 199 جنيه</option><option value="300">إعلان شركة - 300 جنيه</option><option value="499">اشتراك شركة - 499 جنيه</option></select>
+<input id="payName" placeholder="اسم اللي دفع">
+<button class="gold" onclick="addPayment()">✅ دفعت، فعّل لي</button>
+<a href="https://wa.me/201021527467?text=دفعت%20وعايز%20أفعّل%20Aqari%20Match">📞 ابعت صورة التحويل واتساب</a></div>
+
+<div class="card"><h2>👑 لوحة تحكم صاحب التطبيق</h2>
+<input id="pin" type="password" placeholder="الرقم السري">
+<button onclick="unlock()">🔓 فتح اللوحة</button>
+<div id="admin" style="display:none"></div>
+<div id="comBox" style="display:none">
+<input id="comName" placeholder="عمولة توصيل من صفقة مين؟">
+<input id="comAmount" type="number" placeholder="قيمة العمولة">
+<button onclick="addCommission()">➕ تسجيل عمولة توصيل</button>
+</div></div>
+
+<div class="card"><h2 id="formTitle">➕ إضافة عقار</h2>
+<select id="pCat"><option>شقة</option><option>شاليه</option><option>فيلا</option><option>إطلالة بحر</option></select>
+<select id="pType"><option>بيع</option><option>إيجار</option></select>
+<input id="pArea" placeholder="المنطقة: أبو يوسف">
+<input id="pPrice" type="number" placeholder="السعر">
+<input id="pRooms" type="number" placeholder="عدد الغرف">
+<input id="pFloor" placeholder="الدور">
+<input id="pSize" type="number" placeholder="المساحة بالمتر">
+<input id="pFinish" placeholder="التشطيب">
+<input id="pPhone" placeholder="رقم الواتساب">
+<label>📸 صورة - نشر مدفوع</label><input id="pPhoto" type="file" accept="image/*">
+<label>🎥 فيديو - نشر مدفوع</label><input id="pVideo" type="file" accept="video/*">
+<label><input id="pFeatured" type="checkbox" style="width:auto"> ⭐ دفعت نشر مدفوع 7 أيام</label>
+<button onclick="addProp()">حفظ العقار</button></div>
+
+<div class="card"><h2>👤 طلب عميل</h2>
+<input id="cName" placeholder="اسم العميل"><input id="cPhone" placeholder="رقم العميل">
+<input id="cArea" placeholder="عايز منطقة إيه؟">
+<input id="cBudget" type="number" placeholder="أقصى ميزانية">
+<input id="cRooms" type="number" placeholder="عدد الغرف">
+<button onclick="addClient()">حفظ الطلب والمطابقة</button></div>
+<div id="clientsList"></div>
+</div>
+</div>
+
+<div id="details" class="modal" onclick="if(event.target==this)this.style.display='none'">
+<div class="modalBox" id="detailsBox"></div>
+</div>
+
+<div class="bottomNav">
+<div onclick="showPage('home')"><b>🏠</b>الرئيسية</div>
+<div onclick="showPage('search')"><b>🔎</b>بحث</div>
+<div onclick="showPage('fav')"><b>❤️</b>المفضلة</div>
+<div onclick="showPage('account')"><b>👤</b>حسابي</div>
+</div>
+
+<script>
+const SUPABASE_URL="https://ivvdfbkylhcekaaepygh.supabase.co";
+const SUPABASE_KEY="حط_مفتاح_قابل_للنشر_هنا";
+const ADMIN_PIN="1234";
+let unlocked=false,editIndex=-1,selectedCat="",deferredPrompt=null;
+let props=JSON.parse(localStorage.props||"[]");
+let clients=JSON.parse(localStorage.clients||"[]");
+let payments=JSON.parse(localStorage.payments||"[]");
+let users=JSON.parse(localStorage.users||"[]");
+let favs=JSON.parse(localStorage.favs||"[]");
+let currentUser=JSON.parse(localStorage.currentUser||"null");
+async function dbInsert(table,row){
+if(!SUPABASE_KEY||SUPABASE_KEY.includes("حط_"))return;
+await fetch(SUPABASE_URL+"/rest/v1/"+table,{method:"POST",
+headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},
+body:JSON.stringify(row)});
+}
+async function dbLoad(){
+if(!SUPABASE_KEY||SUPABASE_KEY.includes("حط_"))return;
+let h={apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY};
+let p=await (await fetch(SUPABASE_URL+"/rest/v1/properties?select=*",{headers:h})).json();
+let c=await (await fetch(SUPABASE_URL+"/rest/v1/clients?select=*",{headers:h})).json();
+let u=await (await fetch(SUPABASE_URL+"/rest/v1/users?select=*",{headers:h})).json();
+if(Array.isArray(p))props=p.map(x=>({...x,featuredUntil:x.featured_until}));
+if(Array.isArray(c))clients=c;
+if(Array.isArray(u))users=u;
+show();
+}
+function save(){
+localStorage.props=JSON.stringify(props);localStorage.clients=JSON.stringify(clients);
+localStorage.payments=JSON.stringify(payments);localStorage.users=JSON.stringify(users);
+localStorage.favs=JSON.stringify(favs);show();
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;});
+function installApp(){
+if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;}
+else alert("من قائمة المتصفح اختار: إضافة إلى الشاشة الرئيسية 📱");
+}
+function showPage(name){
+document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+document.getElementById("page-"+name).style.display="block";
+window.scrollTo(0,0);if(name=="fav")showFavs();
+}
+function setCat(cat,btn){
+selectedCat=cat;
+document.querySelectorAll(".chips button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");show();
+}
+async function login(){
+if(!uName.value||!uPhone.value)return alert("اكتب الاسم ورقم الموبايل");
+let user={name:uName.value,phone:uPhone.value,role:uRole.value};
+let old=users.find(u=>u.phone==user.phone);
+if(old)Object.assign(old,user);else{users.push(user);await dbInsert("users",user);}
+currentUser=user;localStorage.currentUser=JSON.stringify(user);
+save();alert("أهلًا بيك في Aqari Match ❤️");
+}
+function unlock(){
+if(pin.value===ADMIN_PIN){unlocked=true;admin.style.display="block";comBox.style.display="block";show();}
+else alert("الرقم السري غلط ❌");
+}
+async function addPayment(){
+let row={name:payName.value,amount:+payType.value,type:"نشر/اشتراك/إعلان"};
+payments.push(row);await dbInsert("payments",row);save();
+alert("تم التسجيل، ابعت صورة التحويل واتساب ✅");
+}
+async function addCommission(){
+let row={name:comName.value,amount:+comAmount.value,type:"عمولة توصيل"};
+payments.push(row);await dbInsert("payments",row);save();alert("تم تسجيل العمولة 💰");
+}
+function readFile(file){return new Promise(res=>{
+if(!file)return res("");
+let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(file);});
+}
+async function addProp(){
+if((pPhoto.files[0]||pVideo.files[0])&&!pFeatured.checked)
+return alert("النشر بالصور أو الفيديو مدفوع 50 جنيه لمدة 7 أيام 📸🎥");
+let old=editIndex>=0?props[editIndex]:{};
+let d={...old,cat:pCat.value,type:pType.value,area:pArea.value,price:+pPrice.value,
+rooms:+pRooms.value,floor:pFloor.value,size:+pSize.value,finish:pFinish.value,phone:pPhone.value,
+photo:await readFile(pPhoto.files[0])||old.photo||"",
+video:await readFile(pVideo.files[0])||old.video||"",
+featuredUntil:pFeatured.checked?Date.now()+7*864e5:(old.featuredUntil||0)};
+if(editIndex>=0)props[editIndex]=d;
+else{props.push(d);await dbInsert("properties",{cat:d.cat,type:d.type,area:d.area,price:d.price,rooms:d.rooms,floor:d.floor,size:d.size,finish:d.finish,phone:d.phone,photo:d.photo,video:d.video,featured_until:d.featuredUntil});}
+editIndex=-1;formTitle.textContent="➕ إضافة عقار";save();alert("تم الحفظ ✅");showPage("home");
+}
+function editProp(i){
+let p=props[i];editIndex=i;formTitle.textContent="✏️ تعديل عقار";
+pCat.value=p.cat||"شقة";pType.value=p.type||"بيع";pArea.value=p.area;pPrice.value=p.price;
+pRooms.value=p.rooms;pFloor.value=p.floor||"";pSize.value=p.size||"";
+pFinish.value=p.finish||"";pPhone.value=p.phone;showPage("account");
+}
+function delProp(i){if(confirm("تحذف العقار ده؟")){props.splice(i,1);save();}}
+function toggleFav(i){favs=favs.includes(i)?favs.filter(x=>x!=i):[...favs,i];save();}
+async function addClient(){
+let c={name:cName.value,phone:cPhone.value,area:cArea.value,budget:+cBudget.value,rooms:+cRooms.value};
+clients.push(c);await dbInsert("clients",c);save();alert("تم حفظ الطلب ✅");
+}
+function shareProp(i,fb){
+let p=props[i];
+let text="🏠 "+(p.cat||"شقة")+" "+p.type+" في "+p.area+"\n💰 "+p.price.toLocaleString()+" جنيه\n🛏️ "+p.rooms+" غرف\n📞 "+p.phone+"\nمن Aqari Match";
+window.open(fb?"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(location.href):"https://wa.me/?text="+encodeURIComponent(text));
+}
+function openDetails(i){
+let p=props[i];
+let m=clients.filter(c=>c.area==p.area&&c.budget>=p.price&&c.rooms==p.rooms);
+detailsBox.innerHTML=
+(p.video?'<video src="'+p.video+'" controls></video>':p.photo?'<img src="'+p.photo+'">':"")+
+"<h2>📍 "+p.area+" - "+(p.cat||"شقة")+" "+(p.type||"")+"</h2>"+
+'<p class="price">'+p.price.toLocaleString()+" جنيه</p>"+
+"<p>🛏️ "+p.rooms+" غرف | 📐 "+(p.size||"-")+" متر | 🏢 دور "+(p.floor||"-")+" | ✨ "+(p.finish||"-")+"</p>"+
+"<p>"+(m.length?"✅ مطابق لطلب: "+m.map(c=>c.name).join("، "):"لسه مفيش عميل مطابق")+"</p>"+
+'<a href="https://wa.me/2'+p.phone+'">🤝 تواصل مع البائع</a>'+
+"<p>بالتواصل عن طريق Aqari Match، أنت موافق على عمولة التطبيق عند إتمام الصفقة.</p>"+
+'<button class="fav" onclick="toggleFav('+i+')">'+(favs.includes(i)?"❤️ في المفضلة":"🤍 ضيف للمفضلة")+"</button>"+
+'<button class="share" onclick="shareProp('+i+',false)">مشاركة واتساب</button>'+
+'<button class="fb" onclick="shareProp('+i+',true)">مشاركة فيسبوك</button>'+
+'<button class="edit" onclick="details.style.display=\'none\';editProp('+i+')">✏️ تعديل</button>'+
+'<button class="del" onclick="details.style.display=\'none\';delProp('+i+')">🗑️ حذف</button>'+
+'<button onclick="details.style.display=\'none\'">إغلاق</button>';
+details.style.display="block";
+}
+function cardHTML(p){
+let active=p.featuredUntil>Date.now();
+return '<div class="card '+(active?"featured":"")+'" onclick="openDetails('+p.i+')">'+
+(active?"⭐ <b>مميز</b><br>":"")+
+(p.video?'<video src="'+p.video+'"></video>':p.photo?'<img src="'+p.photo+'">':"")+
+"<b>📍 "+p.area+"</b><br>"+(p.cat||"شقة")+" "+(p.type||"")+"<br>"+
+'<span class="price">'+p.price.toLocaleString()+" جنيه</span><br>"+
+"🛏️ "+p.rooms+" غرف "+(favs.includes(p.i)?"❤️":"🤍")+"</div>";
+}
+function showFavs(){
+let f=props.map((p,i)=>({...p,i})).filter(p=>favs.includes(p.i));
+favList.innerHTML=f.length?f.map(cardHTML).join(""):"<div class='card'>لسه ما ضفتش مفضلة ❤️</div>";
+}
+function show(){
+countAll.textContent=users.length;
+countSeller.textContent=users.filter(u=>u.role=="seller").length;
+countBuyer.textContent=users.filter(u=>u.role=="buyer").length;
+countRenter.textContent=users.filter(u=>u.role=="renter").length;
+countBroker.textContent=users.filter(u=>u.role=="broker").length;
+countProps.textContent=props.length;countClients.textContent=clients.length;
+if(currentUser){
+let r={seller:"بائع 🏠",buyer:"مشتري 💰",renter:"مستأجر 🔑",broker:"وسيط 👨‍💼"}[currentUser.role];
+welcome.innerHTML="<p>أهلًا <b>"+currentUser.name+"</b> - "+r+"</p>";
+}
+if(unlocked){
+let total=payments.reduce((s,p)=>s+p.amount,0);
+let rn={seller:"بائع",buyer:"مشتري",renter:"مستأجر",broker:"وسيط"};
+admin.innerHTML="💰 <b>إجمالي الأرباح: "+total.toLocaleString()+" جنيه</b><br>🧾 مدفوعات: "+payments.length+" | 👥 مشتركين: "+users.length+"<br><br><b>المشتركين:</b><br>"+
+users.map(u=>"• "+u.name+" - "+rn[u.role]+' - <a href="https://wa.me/2'+u.phone+'">'+u.phone+"</a>").join("<br>")+
+"<br><br><b>الدخل والعمولات:</b><br>"+
+payments.map(p=>"• "+p.type+": "+p.name+" - "+p.amount+" جنيه").join("<br>");
+}
+clientsList.innerHTML="<h2>👤 طلبات العملاء ("+clients.length+")</h2>"+
+clients.map(c=>{
+let m=props.filter(p=>p.area==c.area&&p.price<=c.budget&&p.rooms==c.rooms);
+return '<div class="card"><b>'+c.name+"</b> عايز "+c.rooms+" غرف في "+c.area+" لحد "+c.budget.toLocaleString()+" جنيه<br>"+
+(m.length?"✅ ليه "+m.length+" عقار مطابق":"لسه مفيش عقار مطابق")+
+'<br><a href="https://wa.me/2'+c.phone+'">📞 واتساب العميل</a></div>';
+}).join("");
+let a=sArea.value.trim(),pr=+sPrice.value,ro=+sRooms.value;
+let filtered=props.map((p,i)=>({...p,i})).filter(p=>
+(!a||p.area.includes(a)||String(p.price).includes(a))&&
+(!pr||p.price<=pr)&&(!ro||p.rooms==ro)&&
+(!sType.value||p.type==sType.value)&&
+(!selectedCat||p.cat==selectedCat))
+.sort((x,y)=>(y.featuredUntil>Date.now())-(x.featuredUntil>Date.now()));
+list.innerHTML=filtered.length?filtered.map(cardHTML).join(""):"<div class='card'>مفيش عقارات مطابقة، ضيف أول عقار من حسابي ➕</div>";
+}
+show();dbLoad();
+</script>
 </body>
-
 </html>
